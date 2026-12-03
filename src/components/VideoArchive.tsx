@@ -45,6 +45,8 @@ export function VideoArchive() {
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
 
+  const videoCount = videos.length;
+
   const load = useCallback(async () => {
     setError("");
     const { data, error: readError } = await supabase
@@ -240,7 +242,14 @@ export function VideoArchive() {
       </span>
       <span className="min-w-0">
         <span className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-primary"><Sparkles className="size-3.5 shrink-0" aria-hidden="true" />Research video archive</span>
-        <span className="mt-1 block text-lg font-bold leading-snug">Featured Research Videos</span>
+        <span className="mt-1 flex flex-wrap items-center gap-2 text-lg font-bold leading-snug">
+          Featured Research Videos
+          {!loading && videoCount > 0 && <span
+            className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 font-mono text-xs font-bold tabular-nums text-primary-foreground shadow-sm"
+            aria-label={`${videoCount} ${videoCount === 1 ? "video" : "videos"} available to view`}
+            title={`${videoCount} ${videoCount === 1 ? "video" : "videos"} available to view`}
+          >{videoCount}</span>}
+        </span>
         <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">Short videos documenting experiments, demonstrations, and engineering projects from simulation to real-world validation.</span>
       </span>
       <span className="col-span-2 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-primary/30 bg-primary/5 px-3 py-2.5 text-sm font-bold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground sm:col-span-1 sm:w-auto sm:shrink-0 sm:text-xs">
