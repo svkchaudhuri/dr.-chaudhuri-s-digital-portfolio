@@ -357,6 +357,9 @@ function Hero() {
           </article>
         ))}
       </div>
+      <div className="mt-6">
+        <VideoArchive />
+      </div>
       <div className="mt-6 grid gap-4" aria-label="Featured projects">
         {[
           {
@@ -380,7 +383,6 @@ function Hero() {
             </span>
           </a>
         ))}
-        <VideoArchive />
       </div>
     </div>
   </section>;
